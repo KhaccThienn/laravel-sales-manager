@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
@@ -10,6 +11,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        foreach (['Gia dụng', 'Âm thanh', 'Phụ kiện'] as $name) {
+            Category::registerName($name);
+        }
+
         Product::query()->insert([
             ['name' => 'Máy pha cà phê Nova', 'sku' => 'GD-1101', 'category' => 'Gia dụng', 'price' => 2850000, 'stock' => 14, 'status' => 'Đang bán', 'description' => 'Máy pha cà phê nhỏ gọn cho gia đình.', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Loa Bluetooth Echo Mini', 'sku' => 'AT-2204', 'category' => 'Âm thanh', 'price' => 790000, 'stock' => 7, 'status' => 'Sắp hết', 'description' => 'Loa chống nước, thời lượng pin 18 giờ.', 'created_at' => now(), 'updated_at' => now()],

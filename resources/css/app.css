@@ -1,4 +1,5 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+@import './glass.css';
 
 :root { --ink: #172033; --muted: #667085; --line: #e0e5ec; --surface: #f5f7fa; --panel: #fcfdff; --accent: #315fa8; }
 * { box-sizing: border-box; }
